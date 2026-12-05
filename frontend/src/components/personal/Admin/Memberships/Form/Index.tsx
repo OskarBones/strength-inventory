@@ -822,7 +822,8 @@ export function Form (
             queriesToInvalidate={[['membershipsByCountry', membership.country]]}
             setFormMode={setFormMode}
             unsavedChanges={
-              JSON.stringify(membership) !== JSON.stringify(membership)
+              (JSON.stringify(membership) !== JSON.stringify(membership))
+              && formMode === 'edit'
             }
           />
         </div>

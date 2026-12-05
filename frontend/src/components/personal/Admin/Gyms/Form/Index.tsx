@@ -467,9 +467,11 @@ export default function Form (
           queriesToInvalidate={[['gym', selectedGymId], ['gymsIdAndName']]}
           setFormMode={setFormMode}
           unsavedChanges={
-            (JSON.stringify(gym) !== JSON.stringify(originalGym))
-            || JSON.stringify(exceptions) !== JSON.stringify(originalExceptions)
-            || hoursChanged
+            ((JSON.stringify(gym) !== JSON.stringify(originalGym))
+              || JSON.stringify(exceptions)
+              !== JSON.stringify(originalExceptions)
+              || hoursChanged)
+            && formMode === 'edit'
           }
         />
 

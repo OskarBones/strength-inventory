@@ -1,9 +1,22 @@
 {
   "name": "@strength-inventory/schemas",
-  "version": "1.7.2",
+  "version": "1.7.3",
+  "license": "GPL-3.0-or-later",
+  "author": "Oskar Bones <oskarbones@pm.me> (https://oskaria.zone/)",
+  "funding": [
+    {
+      "type": "github",
+      "url": "https://github.com/sponsors/OskarBones"
+    },
+    {
+      "type": "liberapay",
+      "url": "https://liberapay.com/OskarBones/donate"
+    }
+  ],
   "type": "module",
   "main": "schemas.ts",
   "dependencies": {
     "zod": "^4.3.6"
-  }
+  },
+  "private": true
 }

@@ -2,7 +2,7 @@
 
 @font-face {
   font-family: LT Asus;
-  font-display: optional;
+  font-display: block;
   size-adjust: 110%;
   ascent-override: 95%;
   src: url('./assets/fonts/LTAsus.woff2') format('woff2')

@@ -704,7 +704,8 @@ export default function Form ({
           }
           setFormMode={setFormMode}
           unsavedChanges={
-            JSON.stringify(piece) !== JSON.stringify(originalPiece)
+            (JSON.stringify(piece) !== JSON.stringify(originalPiece))
+            && formMode === 'edit'
           }
         />
       </div>

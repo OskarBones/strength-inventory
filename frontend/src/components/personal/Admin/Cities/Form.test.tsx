@@ -21,7 +21,7 @@ vi.mock('@/utils/api', async () => {
 
 describe('Admin form for City', () => {
   describe('in create mode', () => {
-    beforeEach(async () => {
+    test('displays', async () => {
       render(
         <Form
           formMode='create'
@@ -32,14 +32,23 @@ describe('Admin form for City', () => {
       );
 
       await screen.findByRole('heading');
-    });
 
-    test('displays', () => {
       expect(screen.getByRole('heading')).toHaveTextContent('create new city');
     });
 
     test('sends a POST when inputs are valid', async () => {
       const user = userEvent.setup();
+
+      render(
+        <Form
+          formMode='create'
+          setFormMode={vi.fn()}
+          selectedCityId=''
+          setSelectedCityId={vi.fn()}
+        />
+      );
+
+      await screen.findByRole('heading');
 
       const visibleButton = screen
         .getByRole('button', { name: 'hidden (click to switch)' });
@@ -82,6 +91,17 @@ describe('Admin form for City', () => {
       async () => {
         const user = userEvent.setup();
 
+        render(
+          <Form
+            formMode='create'
+            setFormMode={vi.fn()}
+            selectedCityId=''
+            setSelectedCityId={vi.fn()}
+          />
+        );
+
+        await screen.findByRole('heading');
+
         const visibleButton = screen
           .getByRole('button', { name: 'hidden (click to switch)' });
         await user.click(visibleButton);
@@ -103,7 +123,7 @@ describe('Admin form for City', () => {
   });
 
   describe('in edit mode', () => {
-    beforeEach(async () => {
+    test('displays', async () => {
       render(
         <Form
           formMode='edit'
@@ -114,15 +134,24 @@ describe('Admin form for City', () => {
       );
 
       await screen.findByRole('heading');
-    });
 
-    test('displays', () => {
       expect(screen.getByRole('heading'))
         .toHaveTextContent(`editing ${exampleCity.name}`);
     });
 
     test('sends a PUT when inputs are valid', async () => {
       const user = userEvent.setup();
+
+      render(
+        <Form
+          formMode='edit'
+          setFormMode={vi.fn()}
+          selectedCityId={exampleCity.id}
+          setSelectedCityId={vi.fn()}
+        />
+      );
+
+      await screen.findByRole('heading');
 
       const referencePointInput = screen.getByLabelText('reference point*');
       await user.clear(referencePointInput);
@@ -157,6 +186,17 @@ describe('Admin form for City', () => {
       'does not send a PUT when a required field (latitude) is empty',
       async () => {
         const user = userEvent.setup();
+
+        render(
+          <Form
+            formMode='edit'
+            setFormMode={vi.fn()}
+            selectedCityId={exampleCity.id}
+            setSelectedCityId={vi.fn()}
+          />
+        );
+
+        await screen.findByRole('heading');
 
         const latitudeInput = screen.getByLabelText('latitude*');
         await user.clear(latitudeInput);

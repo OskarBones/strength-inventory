@@ -2,10 +2,12 @@ import { defineConfig } from 'eslint/config';
 import eslintJs from '@eslint/js';
 import eslintReact from '@eslint-react/eslint-plugin';
 import globals from 'globals';
+import jestDom from 'eslint-plugin-jest-dom';
 import pluginQuery from '@tanstack/eslint-plugin-query';
 import reactHooks from 'eslint-plugin-react-hooks';
 import { reactRefresh } from 'eslint-plugin-react-refresh';
 import stylistic from '@stylistic/eslint-plugin';
+import testingLibrary from 'eslint-plugin-testing-library'
 import tseslint from 'typescript-eslint';
 
 export default defineConfig(
@@ -21,7 +23,9 @@ export default defineConfig(
       eslintReact.configs['recommended-typescript'],
       pluginQuery.configs['flat/recommended'],
       reactHooks.configs.flat.recommended,
-      reactRefresh.configs.vite()
+      reactRefresh.configs.vite(),
+      testingLibrary.configs['flat/react'],
+      jestDom.configs['flat/recommended']
     ],
     plugins: { '@stylistic': stylistic },
     languageOptions: {
