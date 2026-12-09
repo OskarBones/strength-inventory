@@ -1,6 +1,6 @@
 {
   "name": "frontend",
-  "version": "1.7.3",
+  "version": "1.8.0",
   "license": "GPL-3.0-or-later",
   "author": "Oskar Bones <oskarbones@pm.me> (https://oskaria.zone/)",
   "funding": [
@@ -43,6 +43,7 @@
   "devDependencies": {
     "@eslint-react/eslint-plugin": "^5.6",
     "@eslint/js": "^10.0.1",
+    "@inlang/paraglide-js": "^3.5.0",
     "@sentry/bundler-plugins": "^11.10.0",
     "@strength-inventory/test-utils": "^1.6.0",
     "@stylistic/eslint-plugin": "^6.0.0",

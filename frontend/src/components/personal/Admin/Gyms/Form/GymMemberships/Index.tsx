@@ -78,7 +78,7 @@ export default function GymMemberships (
               gymId={gymId}
               gymCountry={gymCountry}
               gymChain={gymChain}
-              currentMembershipIds={data.map((membership) => membership.id)}
+              addedMembershipIds={data.map((membership) => membership.id)}
               formMode={formMode}
               setFormMode={setFormMode}
               selectedMembershipId={selectedMembershipId}

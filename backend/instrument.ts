@@ -14,6 +14,7 @@ Sentry.init({
   // below defaults to development or production depending on whether packaged
   environment: NODE_ENV ?? NODE_ENV,
   integrations: [
+    // this integration is for Express built-in error handler
     Sentry.expressIntegration({
       shouldHandleError (error) {
         const status = Number(error.status ?? error.statusCode ?? 500);

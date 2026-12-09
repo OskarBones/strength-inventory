@@ -52,7 +52,7 @@ export const getGyms = async () => {
   return validatedData;
 };
 
-export const getGymsIdAndName = async () => {
+export const getGymsIdVisibleName = async () => {
   const res = await fetch(`${baseUrl}/gyms`);
   if (!res.ok) {
     throw Error(`Response status: ${res.statusText}`);
@@ -60,7 +60,7 @@ export const getGymsIdAndName = async () => {
 
   const data: unknown = await res.json();
   const validatedData = z.array(GymFrontendGetSchema).parse(data);
-  return validatedData.map(({ id, name }) => ({ id, name }));
+  return validatedData.map(({ id, visible, name }) => ({ id, visible, name }));
 };
 
 export const getGym = async ({ id }: { id: string }) => {

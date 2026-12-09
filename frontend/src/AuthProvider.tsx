@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 
+import * as Sentry from '@sentry/react';
 import { z } from 'zod';
 
 import { AuthContext } from './utils/contexts';
@@ -18,22 +19,22 @@ import {
 export default function AuthProvider (
   { children }: { children: React.ReactNode }
 ) {
-  const [token] = useState(() => localStorage.getItem('auth-token'));
+  const [accessToken] = useState(() => localStorage.getItem('auth-token'));
   const [user, setUser] = useState<UserFrontend>(null);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [isLoading, setIsLoading] = useState(!!token);
+  const [isLoading, setIsLoading] = useState(!!accessToken);
 
   useEffect(() => {
-    if (!token) return;
+    if (!accessToken) return;
 
     const ctrl = new AbortController();
 
     const syncTokenAndLogin = async () => {
-      let accessToken = token;
-      if (!isTokenValid(token)) {
+      let attachableAccessToken = accessToken;
+      if (!isTokenValid(attachableAccessToken)) {
         await refresh()
           .then((newAccessToken) => {
-            accessToken = newAccessToken;
+            attachableAccessToken = newAccessToken;
           })
           .catch(() => {
             localStorage.removeItem('auth-token');
@@ -41,7 +42,7 @@ export default function AuthProvider (
       }
 
       fetch(`${baseUrl}/login`, {
-        headers: { Authorization: `Bearer ${accessToken}` },
+        headers: { Authorization: `Bearer ${attachableAccessToken}` },
         signal: ctrl.signal,
         credentials: 'include'
       })
@@ -51,10 +52,19 @@ export default function AuthProvider (
             const validatedUserData = UserFrontendQuerySchema.parse(userData);
             setUser(validatedUserData);
             setIsAuthenticated(true);
+            Sentry.logger.info('User logged in', {
+              userRole: validatedUserData.role,
+              userId: validatedUserData.id,
+              pathway: 'refresh_token'
+            });
           } catch (err: unknown) {
             localStorage.removeItem('auth-token');
             if (err instanceof z.ZodError) {
               const messages = err.issues.map((issue) => issue.message);
+              Sentry.logger.error('Login refresh failed', {
+                reason: 'invalid_user_data',
+                issues: messages
+              });
               throw Error(messages[0], { cause: err });
             }
           }
@@ -62,6 +72,10 @@ export default function AuthProvider (
         .catch((err: unknown) => {
           localStorage.removeItem('auth-token');
           if (err instanceof Error) {
+            Sentry.logger.error('Login refresh failed', {
+              reason: 'backend_rejection',
+              issues: err.message
+            });
             throw Error(err.message);
           }
         })
@@ -77,7 +91,7 @@ export default function AuthProvider (
       .catch(() => {
         console.error('Something went wrong.');
       });
-  }, [token]);
+  }, [accessToken]);
 
   if (isLoading) {
     return (
@@ -110,10 +124,30 @@ export default function AuthProvider (
         setUser(validatedUser);
         setIsAuthenticated(true);
         localStorage.setItem('auth-token', validatedUserData.token);
-      } catch {
-        throw Error('Authentication failed.');
+        Sentry.logger.info('User logged in', {
+          userRole: validatedUserData.role,
+          userId: validatedUserData.id,
+          pathway: 'new_login'
+        });
+      } catch (err: unknown) {
+        if (err instanceof z.ZodError) {
+          const messages = err.issues.map((issue) => issue.message);
+          Sentry.logger.error('Login failed', {
+            reason: 'invalid_user_data',
+            issues: messages
+          });
+          throw Error(messages[0], { cause: err });
+        }
+        Sentry.logger.error('Login failed', {
+          reason: 'frontend_error',
+          cause: err
+        });
+        throw Error('Authentication failed.', { cause: err });
       }
     } else {
+      Sentry.logger.warn('Login failed', {
+        reason: 'incorrect_login_credentials'
+      });
       throw Error('Incorrect username or password.');
     }
   }
@@ -130,11 +164,27 @@ export default function AuthProvider (
         const validatedTokenData
           = LoginRefreshResponseSchema.parse(tokenData);
         localStorage.setItem('auth-token', validatedTokenData.token);
+        Sentry.logger.info('Access token refreshed');
         return validatedTokenData.token;
-      } catch {
-        throw Error('Access token refresh failed.');
+      } catch (err: unknown) {
+        if (err instanceof z.ZodError) {
+          const messages = err.issues.map((issue) => issue.message);
+          Sentry.logger.error('Access token refresh failed', {
+            reason: 'invalid_access_token_data',
+            issues: messages
+          });
+          throw Error(messages[0], { cause: err });
+        }
+        Sentry.logger.error('Access token refresh failed', {
+          reason: 'frontend_error',
+          cause: err
+        });
+        throw Error('Access token refresh failed.', { cause: err });
       }
     } else {
+      Sentry.logger.warn('Access token refresh failed', {
+        reason: 'backend_rejection'
+      });
       throw Error('Access token refresh failed.');
     }
   }

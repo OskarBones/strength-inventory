@@ -8,9 +8,9 @@ interface ListProps {
   scrollTopRef: RefObject<number>
   search: string
   setSearch: React.Dispatch<React.SetStateAction<string>>
-  data: { id: string, name: string }[] | undefined
-  selectedItemId: string
-  setSelectedItemId: React.Dispatch<React.SetStateAction<string>>
+  data: { id: string, visible: boolean, name: string }[] | undefined
+  selectedGymId: string
+  setSelectedGymId: React.Dispatch<React.SetStateAction<string>>
   setFormMode: React.Dispatch<React.SetStateAction<string>>
   deleteMutationOptions: Omit<
     UseMutationOptions<void, Error, string>,
@@ -23,8 +23,8 @@ export default function List ({
   search,
   setSearch,
   data,
-  selectedItemId,
-  setSelectedItemId,
+  selectedGymId,
+  setSelectedGymId,
   setFormMode,
   deleteMutationOptions
 }: ListProps) {
@@ -37,12 +37,16 @@ export default function List ({
     }
   });
 
-  let filteredItems: { id: string, name: string }[] | undefined = data;
+  let filteredGyms: {
+    id: string,
+    visible: boolean,
+    name: string
+  }[] | undefined = data;
   if (search !== '' && data) {
-    filteredItems = data.filter((item) => {
+    filteredGyms = data.filter((gym) => {
       return (
-        item.name.toLowerCase().includes(search.toLowerCase())
-        || item.id === selectedItemId);
+        gym.name.toLowerCase().includes(search.toLowerCase())
+        || gym.id === selectedGymId);
     })
       .sort((a, b) => (a.name.toLowerCase() > b.name.toLowerCase()
         ? 1
@@ -55,11 +59,19 @@ export default function List ({
         searchPlaceholder='name'
         search={search}
         setSearch={setSearch}
-        selectedItemId={selectedItemId}
-        setSelectedItemId={setSelectedItemId}
+        selectedItemId={selectedGymId}
+        setSelectedItemId={setSelectedGymId}
         setFormMode={setFormMode}
         deleteMutationOptions={deleteMutationOptions}
       />
+
+      <div className='flex gap-5 ml-1'>
+        <p className='flex gap-1 items-center text-sm'>
+          <span
+            className='flex rounded-sm bg-red-300 dark:bg-red-700 w-4 h-4'
+          /> hidden
+        </p>
+      </div>
 
       <div
         ref={listRef}
@@ -70,25 +82,31 @@ export default function List ({
           scrollTopRef.current = event.currentTarget.scrollTop;
         }}
       >
-        {filteredItems && filteredItems.length > 0
+        {filteredGyms && filteredGyms.length > 0
           ? (
             <ul className='min-w-full text-sm'>
-              {filteredItems.map((item) => (
-                <li key={item.id}>
+              {filteredGyms.map((gym) => (
+                <li key={gym.id}>
                   <button
-                    aria-pressed={item.id === selectedItemId}
-                    className='
+                    aria-pressed={gym.id === selectedGymId}
+                    className={`
                       flex px-1 min-w-full whitespace-nowrap
-                      aria-pressed:bg-gray-300 dark:aria-pressed:bg-gray-600'
+                      aria-pressed:bg-gray-300 dark:aria-pressed:bg-gray-600
+                      aria-pressed:font-semibold
+                      ${!gym.visible
+                  ? `bg-red-300 dark:bg-red-700
+                    aria-pressed:bg-red dark:aria-pressed:bg-red-dark`
+                  : ''
+                }`}
                     onClick={() => {
-                      setSelectedItemId(item.id);
+                      setSelectedGymId(gym.id);
                     }}
                     onDoubleClick={() => {
-                      setSelectedItemId(item.id);
+                      setSelectedGymId(gym.id);
                       setFormMode('edit');
                     }}
                   >
-                    <p>{item.name}</p>
+                    <p>{gym.name}</p>
                   </button>
                 </li>
               ))}

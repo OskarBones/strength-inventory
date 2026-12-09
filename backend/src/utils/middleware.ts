@@ -75,7 +75,10 @@ export function errorHandler (
   } else if (err instanceof HttpError) {
     console.error(`${err.name}: ${err.message}`);
     if (err.status === 401 || err.status === 403 || err.status >= 500) {
-      Sentry.captureException(err);
+      Sentry.captureException(err, {
+        tags: { status_code: err.status },
+        level: 'error'
+      });
     }
     res.status(err.status).json({ error: err.message });
   } else {

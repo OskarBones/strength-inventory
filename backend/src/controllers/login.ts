@@ -1,5 +1,6 @@
 import Express, { type Request, type Response } from 'express';
 
+import * as Sentry from '@sentry/node';
 import { compare } from 'bcrypt-ts';
 import crypto from 'crypto';
 import jwt from 'jsonwebtoken';
@@ -69,6 +70,9 @@ loginRouter.post(
       : await compare(password, user.passwordHash);
 
     if (!(user && passwordCorrect)) {
+      Sentry.logger.warn('Login failed', {
+        reason: 'incorrect_login_credentials'
+      });
       throw new HttpError('Incorrect username or password.', 401);
     }
 
@@ -136,6 +140,9 @@ loginRouter.post('/refresh', async (
 ) => {
   const refreshToken = req.cookies.refreshToken;
   if (!refreshToken) {
+    Sentry.logger.warn('Access token refresh failed', {
+      reason: 'refresh_token_missing'
+    });
     throw new HttpError('Refresh token missing from request.', 401);
   }
 
@@ -148,10 +155,15 @@ loginRouter.post('/refresh', async (
 
   const activeSession
     = await Session.findOne({ where: { refreshToken: refreshToken } });
-  /* In practice, this route should not receive calls with sessionless tokens.
-  In theory, though, tokens only get invalidated through timeouts,
-  so this check acts as a safeguard in addition to satisfying TS.*/
+
+  /* In practice, if the above jwt.verify() succeeds, activeSession also exists
+  because Sessions can only get deleted if their refresh token has expired.
+  (see backend/scripts/delete-expired-sessions.js)
+  This check is here to satisfy TS. */
   if (!activeSession) {
+    Sentry.logger.error('Access token refresh failed', {
+      reason: 'session_not_found'
+    });
     throw new HttpError('Refresh token expired.', 401);
   }
 

@@ -73,6 +73,14 @@ export default function List ({
         deleteMutationOptions={deleteMutationOptions}
       />
 
+      <div className='flex gap-5 ml-1'>
+        <p className='flex gap-1 items-center text-sm'>
+          <span
+            className='flex rounded-sm bg-red-300 dark:bg-red-700 w-4 h-4'
+          /> hidden
+        </p>
+      </div>
+
       <div
         ref={listRef}
         className='
@@ -87,9 +95,15 @@ export default function List ({
             <li key={district.id}>
               <button
                 aria-pressed={district.id === selectedDistrictId}
-                className='
+                className={`
                   flex justify-between px-1 w-full
-                  aria-pressed:bg-gray-300 dark:aria-pressed:bg-gray-600'
+                  aria-pressed:bg-gray-300 dark:aria-pressed:bg-gray-600
+                  aria-pressed:font-semibold
+                  ${!district.visible
+              ? `bg-red-300 dark:bg-red-700
+                aria-pressed:bg-red dark:aria-pressed:bg-red-dark`
+              : ''
+            }`}
                 onClick={() => {
                   setSelectedDistrictId(district.id);
                 }}

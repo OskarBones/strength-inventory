@@ -39,12 +39,13 @@ export default function List ({
     >
       <div className='bg-background dark:bg-background-dark'>
         <MembershipList
+          adminMode={false}
           memberships={memberships}
           filterType='gym'
           setFormMode={setFormMode}
           highlightChainMemberships={true}
           setSelectedMembershipId={setSelectedMembershipId}
-          disabledMembershipIds={undefined}
+          addedMembershipIds={undefined}
           gymId=''
         />
       </div>

@@ -7,7 +7,7 @@ import * as api from '@/utils/api';
 
 import Form from './Form';
 
-import { exampleCity } from '@strength-inventory/test-utils';
+import { exampleCityHEL } from '@strength-inventory/test-utils';
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -54,15 +54,15 @@ describe('Admin form for City', () => {
         .getByRole('button', { name: 'hidden (click to switch)' });
       await user.click(visibleButton);
       const countryInput = screen.getByLabelText('country*');
-      await user.selectOptions(countryInput, exampleCity.country);
+      await user.selectOptions(countryInput, exampleCityHEL.country);
       const nameInput = screen.getByLabelText('name*');
-      await user.type(nameInput, exampleCity.name);
+      await user.type(nameInput, exampleCityHEL.name);
       const referencePointInput = screen.getByLabelText('reference point*');
-      await user.type(referencePointInput, exampleCity.referencePoint);
+      await user.type(referencePointInput, exampleCityHEL.referencePoint);
       const latitudeInput = screen.getByLabelText('latitude*');
-      await user.type(latitudeInput, exampleCity.latitude.toString());
+      await user.type(latitudeInput, exampleCityHEL.latitude.toString());
       const longitudeInput = screen.getByLabelText('longitude*');
-      await user.type(longitudeInput, exampleCity.longitude.toString());
+      await user.type(longitudeInput, exampleCityHEL.longitude.toString());
       const submitButton = screen.getByRole('button', { name: 'create' });
       await user.click(submitButton);
 
@@ -74,12 +74,12 @@ describe('Admin form for City', () => {
         expect.objectContaining(
           {
             city: {
-              visible: exampleCity.visible,
-              name: exampleCity.name,
-              referencePoint: exampleCity.referencePoint,
-              latitude: exampleCity.latitude,
-              longitude: exampleCity.longitude,
-              country: exampleCity.country
+              visible: exampleCityHEL.visible,
+              name: exampleCityHEL.name,
+              referencePoint: exampleCityHEL.referencePoint,
+              latitude: exampleCityHEL.latitude,
+              longitude: exampleCityHEL.longitude,
+              country: exampleCityHEL.country
             }
           }
         )
@@ -106,14 +106,14 @@ describe('Admin form for City', () => {
           .getByRole('button', { name: 'hidden (click to switch)' });
         await user.click(visibleButton);
         const countryInput = screen.getByLabelText('country*');
-        await user.selectOptions(countryInput, exampleCity.country);
+        await user.selectOptions(countryInput, exampleCityHEL.country);
         // nameInput left empty
         const referencePointInput = screen.getByLabelText('reference point*');
-        await user.type(referencePointInput, exampleCity.referencePoint);
+        await user.type(referencePointInput, exampleCityHEL.referencePoint);
         const latitudeInput = screen.getByLabelText('latitude*');
-        await user.type(latitudeInput, exampleCity.latitude.toString());
+        await user.type(latitudeInput, exampleCityHEL.latitude.toString());
         const longitudeInput = screen.getByLabelText('longitude*');
-        await user.type(longitudeInput, exampleCity.longitude.toString());
+        await user.type(longitudeInput, exampleCityHEL.longitude.toString());
         const submitButton = screen.getByRole('button', { name: 'create' });
         await user.click(submitButton);
 
@@ -128,7 +128,7 @@ describe('Admin form for City', () => {
         <Form
           formMode='edit'
           setFormMode={vi.fn()}
-          selectedCityId={exampleCity.id}
+          selectedCityId={exampleCityHEL.id}
           setSelectedCityId={vi.fn()}
         />
       );
@@ -136,7 +136,7 @@ describe('Admin form for City', () => {
       await screen.findByRole('heading');
 
       expect(screen.getByRole('heading'))
-        .toHaveTextContent(`editing ${exampleCity.name}`);
+        .toHaveTextContent(`editing ${exampleCityHEL.name}`);
     });
 
     test('sends a PUT when inputs are valid', async () => {
@@ -146,7 +146,7 @@ describe('Admin form for City', () => {
         <Form
           formMode='edit'
           setFormMode={vi.fn()}
-          selectedCityId={exampleCity.id}
+          selectedCityId={exampleCityHEL.id}
           setSelectedCityId={vi.fn()}
         />
       );
@@ -168,14 +168,14 @@ describe('Admin form for City', () => {
       expect(api.putCity).toHaveBeenCalledWith(
         expect.objectContaining(
           {
-            id: exampleCity.id,
+            id: exampleCityHEL.id,
             city: {
-              visible: exampleCity.visible,
-              name: exampleCity.name,
+              visible: exampleCityHEL.visible,
+              name: exampleCityHEL.name,
               referencePoint: 'Senaatintori',
               latitude: 60.16950,
               longitude: 24.95216,
-              country: exampleCity.country
+              country: exampleCityHEL.country
             }
           }
         )
@@ -191,7 +191,7 @@ describe('Admin form for City', () => {
           <Form
             formMode='edit'
             setFormMode={vi.fn()}
-            selectedCityId={exampleCity.id}
+            selectedCityId={exampleCityHEL.id}
             setSelectedCityId={vi.fn()}
           />
         );

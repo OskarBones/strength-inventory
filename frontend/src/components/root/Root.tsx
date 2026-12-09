@@ -123,7 +123,7 @@ export default function Root () {
                   bg-background dark:bg-background-dark
                   overflow-y-auto text-primary-text dark:text-primary-text-dark'
               >
-                {isLoading && location.pathname !== '/admin/**'
+                {isLoading && !location.pathname.startsWith('/admin')
                   ? <Loading />
                   : <Outlet />}
               </div>

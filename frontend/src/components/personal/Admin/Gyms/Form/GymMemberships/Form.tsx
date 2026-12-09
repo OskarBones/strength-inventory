@@ -19,7 +19,7 @@ interface FormProps {
   gymId: string
   gymCountry: string
   gymChain: string
-  currentMembershipIds: string[]
+  addedMembershipIds: string[]
   formMode: string
   setFormMode: React.Dispatch<React.SetStateAction<string>>
   selectedMembershipId: string
@@ -30,7 +30,7 @@ export default function Form ({
   gymId,
   gymCountry,
   gymChain,
-  currentMembershipIds,
+  addedMembershipIds,
   formMode,
   setFormMode,
   selectedMembershipId,
@@ -150,12 +150,13 @@ export default function Form ({
 
           <div className='bg-background dark:bg-background-dark'>
             <MembershipList
+              adminMode={false}
               memberships={chainMemberships}
               filterType='chain'
               setFormMode={setFormMode}
               highlightChainMemberships={false}
               setSelectedMembershipId={setSelectedMembershipId}
-              disabledMembershipIds={currentMembershipIds}
+              addedMembershipIds={addedMembershipIds}
               gymId={gymId}
             />
           </div>

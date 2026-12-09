@@ -43,6 +43,7 @@ export default function List ({
 
   let filteredEquipment: {
     id: string,
+    visible: boolean,
     name: string,
     generic: boolean,
     outOfProduction: boolean
@@ -53,9 +54,10 @@ export default function List ({
         piece.name.toLowerCase().includes(search.toLowerCase())
         || piece.subcategory.toLowerCase().includes(search.toLowerCase())
         || piece.manufacturer.toLowerCase().includes(search.toLowerCase()));
-    }).map(({ id, name, generic, outOfProduction }) => {
+    }).map(({ id, visible, name, generic, outOfProduction }) => {
       return {
         id: id,
+        visible: visible,
         name: name,
         generic: generic,
         outOfProduction: outOfProduction
@@ -78,6 +80,20 @@ export default function List ({
         deleteMutationOptions={deleteMutationOptions}
       />
 
+      <div className='flex gap-5 ml-1'>
+        <p className='flex gap-1 items-center text-sm'>
+          <span
+            className='flex rounded-sm bg-red-300 dark:bg-red-700 w-4 h-4'
+          /> hidden
+        </p>
+        <p className='flex gap-1 items-center text-sm'>
+          <FaStoreSlash /> out of production
+        </p>
+        <p className='flex gap-1 items-center text-sm'>
+          <LuEqualApproximately /> generic
+        </p>
+      </div>
+
       <div
         ref={listRef}
         className='
@@ -94,10 +110,16 @@ export default function List ({
                 <li key={piece.id}>
                   <button
                     aria-pressed={piece.id === selectedPieceId}
-                    className='
+                    className={`
                       flex items-center gap-1
                       px-1 min-w-full whitespace-nowrap
-                      aria-pressed:bg-gray-300 dark:aria-pressed:bg-gray-600'
+                      aria-pressed:bg-gray-300 dark:aria-pressed:bg-gray-600
+                      aria-pressed:font-semibold
+                      ${!piece.visible
+                  ? `bg-red-300 dark:bg-red-700
+                    aria-pressed:bg-red dark:aria-pressed:bg-red-dark`
+                  : ''
+                }`}
                     onClick={() => {
                       setSelectedPieceId(piece.id);
                     }}
@@ -106,12 +128,18 @@ export default function List ({
                       setFormMode('edit');
                     }}
                   >
-                    {piece.generic
-                      ? <LuEqualApproximately />
-                      : null}
-                    {piece.outOfProduction
-                      ? <FaStoreSlash />
-                      : null}
+                    <p className='flex gap-1 w-10'>
+                      <span className='flex justify-center w-1/2'>
+                        {piece.outOfProduction
+                          ? <FaStoreSlash />
+                          : null}
+                      </span>
+                      <span className='flex justify-center w-1/2'>
+                        {piece.generic
+                          ? <LuEqualApproximately />
+                          : null}
+                      </span>
+                    </p>
                     <p>{piece.name}</p>
                   </button>
                 </li>

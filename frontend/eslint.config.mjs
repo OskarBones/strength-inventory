@@ -12,7 +12,7 @@ import tseslint from 'typescript-eslint';
 
 export default defineConfig(
   {
-    ignores: ['dist', 'src/routeTree.gen.ts']
+    ignores: ['dist', 'src/routeTree.gen.ts', 'src/paraglide']
   },
   {
     files: ['src/**/*.{ts,tsx}'],

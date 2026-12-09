@@ -6,7 +6,7 @@ import { MdOutlineLocationOn } from 'react-icons/md';
 
 import { AuthContext, IconContext, NotificationDispatchContext }
   from '@/utils/contexts';
-import { deleteGym, getGymsIdAndName } from '@/utils/api';
+import { deleteGym, getGymsIdVisibleName } from '@/utils/api';
 
 import ErrorMessage from '@/components/ErrorMessage.tsx';
 import Form from './Form/Index.tsx';
@@ -28,7 +28,7 @@ export default function AdminGyms () {
 
   const { isPending, isError, data, error } = useQuery({
     queryKey: ['gymsIdAndName'],
-    queryFn: () => getGymsIdAndName()
+    queryFn: () => getGymsIdVisibleName()
   });
 
   const deleteMutationOptions = mutationOptions({
@@ -69,8 +69,8 @@ export default function AdminGyms () {
             search={search}
             setSearch={setSearch}
             data={data}
-            selectedItemId={selectedGymId}
-            setSelectedItemId={setSelectedGymId}
+            selectedGymId={selectedGymId}
+            setSelectedGymId={setSelectedGymId}
             setFormMode={setFormMode}
             deleteMutationOptions={deleteMutationOptions}
           />

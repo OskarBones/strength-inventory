@@ -100,6 +100,14 @@ export default function List ({
         />
       </div>
 
+      <div hidden={!country} className='flex gap-5 ml-1'>
+        <p className='flex gap-1 items-center text-sm'>
+          <span
+            className='flex rounded-sm bg-red-300 dark:bg-red-700 w-4 h-4'
+          /> hidden
+        </p>
+      </div>
+
       <div
         ref={listRef}
         hidden={!country}
@@ -115,12 +123,13 @@ export default function List ({
           : chain
             ? (
               <MembershipList
+                adminMode={true}
                 memberships={filteredMemberships}
                 filterType='chain'
                 setFormMode={setFormMode}
                 highlightChainMemberships={false}
                 setSelectedMembershipId={setSelectedMembershipId}
-                disabledMembershipIds={undefined}
+                addedMembershipIds={undefined}
                 gymId=''
               />
             )

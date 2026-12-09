@@ -18,26 +18,32 @@ import { postGymMembership } from '@/utils/api';
 import type { Membership } from '@strength-inventory/schemas';
 
 interface MembershipListProps {
+  adminMode: boolean
   memberships: Membership[]
   filterType: string
   setFormMode: React.Dispatch<React.SetStateAction<string>>
   highlightChainMemberships: boolean
   setSelectedMembershipId: React.Dispatch<React.SetStateAction<string>>
-  disabledMembershipIds: string[] | undefined
+  addedMembershipIds: string[] | undefined
   gymId: string
 }
 
 export default function MembershipList ({
+  /* adminMode === true when this component
+  is being used by Memberships/List.
+  Further below, adminMode is used to determine
+  how to display memberships with visibility = false. */
+  adminMode,
   memberships,
   filterType,
   setFormMode,
   highlightChainMemberships,
   setSelectedMembershipId,
-  /* disabledMembershipIds is only defined when this component
+  /* addedMembershipIds is only defined when this component
   is being used by GymMemberships/Form.
-  In this case, this component is being used to add chain memberships
+  In that case, chain memberships are being added
   to a gym, which explains the conditionals further below. */
-  disabledMembershipIds,
+  addedMembershipIds,
   /* gymId !== '' only when this component
   is being used by GymMemberships/Form. */
   gymId
@@ -102,16 +108,22 @@ export default function MembershipList ({
       {memberships.map((membership) => (
         <li
           key={membership.id}
+          hidden={!adminMode && !membership.visible}
           className='flex flex-col min-w-full'
         >
           <button
-            disabled={disabledMembershipIds?.includes(membership.id)}
-            className='
+            disabled={addedMembershipIds?.includes(membership.id)}
+            className={`
               flex gap-1 min-w-full p-1 cursor-pointer
               enabled:hover:bg-gray-300 enabled:dark:hover:bg-gray-600
-              disabled:cursor-default'
+              disabled:cursor-default
+              ${!membership.visible
+          ? `bg-red-300 dark:bg-red-700
+            enabled:hover:bg-red enabled:dark:hover:bg-red-dark`
+          : ''
+        }`}
             onClick={() => {
-              if (!disabledMembershipIds) {
+              if (!addedMembershipIds) {
                 setFormMode('edit');
                 setSelectedMembershipId(membership.id);
               } else {
@@ -120,7 +132,7 @@ export default function MembershipList ({
               }
             }}
           >
-            {disabledMembershipIds?.includes(membership.id)
+            {addedMembershipIds?.includes(membership.id)
               ? (
                 <MdOutlinePlaylistAddCheckCircle
                   className='
@@ -206,7 +218,7 @@ export default function MembershipList ({
         </li>
       ))}
 
-      {disabledMembershipIds === undefined
+      {addedMembershipIds === undefined
         ? (
           <li>
             <button

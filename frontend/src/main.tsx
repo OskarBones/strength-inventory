@@ -2,6 +2,7 @@ import { createRoot } from 'react-dom/client';
 
 import * as Sentry from '@sentry/react';
 import { createRouter } from '@tanstack/react-router';
+import { getLocale } from './paraglide/runtime';
 import { QueryClient } from '@tanstack/react-query';
 
 import AuthProvider from './AuthProvider';
@@ -45,6 +46,8 @@ Sentry.init({
   integrations: [Sentry.tanstackRouterBrowserTracingIntegration(router)],
   tracesSampleRate: 1.0
 });
+
+document.documentElement.lang = getLocale();
 
 const root = document.getElementById('root');
 
