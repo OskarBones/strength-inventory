@@ -11,6 +11,7 @@ COPY backend/package*.json ./backend/
 RUN npm ci
 
 COPY project.inlang ./
+COPY messages ./
 COPY packages/schemas ./packages/schemas/
 COPY packages/test-utils ./packages/test-utils/
 COPY frontend ./frontend/
