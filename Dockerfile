@@ -10,6 +10,7 @@ COPY backend/package*.json ./backend/
 
 RUN npm ci
 
+COPY packages/project.inlang ./packages/
 COPY packages/schemas ./packages/schemas/
 COPY packages/test-utils ./packages/test-utils/
 COPY frontend ./frontend/
