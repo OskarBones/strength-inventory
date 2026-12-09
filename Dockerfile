@@ -20,6 +20,7 @@ COPY backend ./backend/
 WORKDIR /usr/src/app/frontend
 ARG FRONTEND_SENTRY_AUTH_TOKEN
 ENV SENTRY_AUTH_TOKEN=${FRONTEND_SENTRY_AUTH_TOKEN}
+RUN npx @inlang/paraglide-js compile --project ./../project.inlang --outdir ./src/paraglide --emit-ts-declarations
 RUN npm run build:deploy
 
 WORKDIR /usr/src/app/backend
