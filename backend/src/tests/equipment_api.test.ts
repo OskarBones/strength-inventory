@@ -1,16 +1,16 @@
 import {
   afterAll,
-  assert,
+  // assert,
   beforeAll,
   beforeEach,
-  describe,
+  // describe,
   expect,
   test
 } from 'vitest';
 import request from 'supertest';
 
 import app from '../index.js';
-import { login } from './test_utils.ts';
+// import { login } from './test_utils.ts';
 
 import {
   exampleEquipmentBar,
