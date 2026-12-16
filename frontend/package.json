@@ -24,7 +24,6 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@sentry/cli": "^4.8.0",
     "@sentry/react": "^11.0.0",
     "@sentry/vite-plugin": "^11.10.0",
     "@strength-inventory/schemas": "*",
@@ -37,6 +36,7 @@
     "jwt-decode": "^4.0.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
+    "sentry": "^4.8.0",
     "tailwindcss": "^4.1.18",
     "uuid": "^14.0.0",
     "zod": "^4.3.6"
