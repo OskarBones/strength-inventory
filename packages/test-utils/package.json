@@ -1,6 +1,6 @@
 {
   "name": "@strength-inventory/test-utils",
-  "version": "1.8.0",
+  "version": "1.8.1",
   "license": "GPL-3.0-or-later",
   "author": "Oskar Bones <oskarbones@pm.me> (https://oskaria.zone/)",
   "funding": [
@@ -15,5 +15,6 @@
   ],
   "type": "module",
   "main": "utils.ts",
+  "repository": "github:OskarBones/strength-inventory",
   "private": true
 }

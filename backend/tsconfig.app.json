@@ -1,0 +1,7 @@
+{
+  "extends": "./tsconfig.base.json",
+  "exclude": ["build/**/*", "dev/**/*", "scripts/**/*", "src/tests/**/*", "src/migrations/pre-release/**/*", "vitest.config.ts"],
+  "compilerOptions": {
+    "composite": true
+  }
+}

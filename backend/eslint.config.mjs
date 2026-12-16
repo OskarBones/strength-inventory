@@ -19,7 +19,7 @@ export default defineConfig(
       parserOptions: {
         projectService: {
           allowDefaultProject:
-            ['src/tests/*', 'eslint.config.mjs']
+            ['eslint.config.mjs']
         },
         tsconfigRootDir: import.meta.dirname
       }

@@ -1,6 +1,6 @@
 {
   "name": "@strength-inventory/schemas",
-  "version": "1.8.0",
+  "version": "1.8.1",
   "license": "GPL-3.0-or-later",
   "author": "Oskar Bones <oskarbones@pm.me> (https://oskaria.zone/)",
   "funding": [
@@ -15,6 +15,7 @@
   ],
   "type": "module",
   "main": "schemas.ts",
+  "repository": "github:OskarBones/strength-inventory",
   "dependencies": {
     "zod": "^4.3.6"
   },

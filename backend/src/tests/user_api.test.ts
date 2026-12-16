@@ -15,6 +15,13 @@ const initialUserCount = 3;
 let token: string;
 let cookies: string;
 
+const newUser = {
+  username: 'HeatherConnor',
+  email: 'heather@connor.us',
+  password: 'TheBodyAchievesWhatTheMindBelieves',
+  name: 'Heather Connor'
+};
+
 beforeEach(async () => {
   await User.truncate({ cascade: true });
 
@@ -60,13 +67,6 @@ test('GET all users correctly returns a json', async () => {
 
 describe('POST a new user', () => {
   test('succeeds if all fields are valid', async () => {
-    const newUser = {
-      username: 'HeatherConnor',
-      email: 'heather@connor.us',
-      password: 'TheBodyAchievesWhatTheMindBelieves',
-      name: 'Heather Connor'
-    };
-
     await request(app)
       .post('/api/users')
       .send(newUser)
@@ -74,97 +74,69 @@ describe('POST a new user', () => {
   });
 
   test('fails if "username" is null', async () => {
-    const newUser = {
-      email: 'heather@connor.us',
-      password: 'TheBodyAchievesWhatTheMindBelieves',
-      name: 'Heather Connor'
-    };
+    const userToPost = { ...newUser, username: null };
 
     await request(app)
       .post('/api/users')
-      .send(newUser)
+      .send(userToPost)
       .expect(400);
   });
 
   test('fails if "username" is longer than 30 characters', async () => {
-    const newUser = {
-      username: 'HeatherConnorrrrrrrrrrrrrrrrrrrrr',
-      email: 'heather@connor.us',
-      password: 'TheBodyAchievesWhatTheMindBelieves',
-      name: 'Heather Connor'
+    const userToPost = {
+      ...newUser,
+      username: 'HeatherConnorrrrrrrrrrrrrrrrrrrrr'
     };
 
     await request(app)
       .post('/api/users')
-      .send(newUser)
+      .send(userToPost)
       .expect(400);
   });
 
   test('fails if "email" is null', async () => {
-    const newUser = {
-      username: 'HeatherConnor',
-      password: 'TheBodyAchievesWhatTheMindBelieves',
-      name: 'Heather Connor'
-    };
+    const userToPost = { ...newUser, email: null };
 
     await request(app)
       .post('/api/users')
-      .send(newUser)
+      .send(userToPost)
       .expect(400);
   });
 
   test('fails if "password" is null', async () => {
-    const newUser = {
-      username: 'HeatherConnor',
-      email: 'heather@connor.us',
-      name: 'Heather Connor'
-    };
+    const userToPost = { ...newUser, password: null };
 
     await request(app)
       .post('/api/users')
-      .send(newUser)
+      .send(userToPost)
       .expect(400);
   });
 
   test('fails if "password" is shorter than 15 characters', async () => {
-    const newUser = {
-      username: 'HeatherConnor',
-      email: 'heather@connor.us',
-      password: 'TheBody',
-      name: 'Heather Connor'
-    };
+    const userToPost = { ...newUser, password: 'TheBody' };
 
     await request(app)
       .post('/api/users')
-      .send(newUser)
+      .send(userToPost)
       .expect(400);
   });
 
   test('fails if "name" is null', async () => {
-    const newUser = {
-      username: 'HeatherConnor',
-      email: 'heather@connor.us',
-      password: 'TheBodyAchievesWhatTheMindBelieves'
-    };
+    const userToPost = { ...newUser, name: null };
 
     await request(app)
       .post('/api/users')
-      .send(newUser)
+      .send(userToPost)
       .expect(400);
   });
 
   test('fails if "name" is longer than 100 characters', async () => {
-    const newUser = {
-      username: 'HeatherConnor',
-      email: 'heather@connor.us',
-      password: 'TheBodyAchievesWhatTheMindBelieves',
-      // eslint-disable-next-line @stylistic/max-len
-      name: 'Heatheeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeer'
-    };
+    // eslint-disable-next-line @stylistic/max-len
+    const userToPost = { ...newUser, name: 'Heatheeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeer' };
 
     await request(app)
       .post('/api/users')
-      .send(newUser)
+      .send(userToPost)
       .expect(400);
   });
 });
