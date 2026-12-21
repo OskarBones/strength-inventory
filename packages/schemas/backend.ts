@@ -6,7 +6,7 @@ import {
   EquipmentCategoryPostSchema,
   EquipmentWithWeightsSchema,
   EquipmentWithoutWeightsSchema
-} from './schemas.js'
+} from './schemas.ts'
 
 const EquipmentWithoutWeightsPostSchema = EquipmentWithoutWeightsSchema.exactPartial()
 
