@@ -1,10 +1,2 @@
-build
-dev
-dist
-node_modules
-src/dist
-
-.env
 .gitignore
 *.md
-docker-compose.yml

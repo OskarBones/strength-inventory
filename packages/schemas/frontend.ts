@@ -6,6 +6,7 @@ import {
   DistrictSchema,
   EquipmentBaseSchema,
   EquipmentCategorySchema,
+  EquipmentCategoryPostSchema,
   EquipmentWeightUnitEnum,
   GymEquipmentSchema,
   GymManagerSchema,
@@ -209,6 +210,7 @@ const EquipmentWeightsFrontendSchema = z.discriminatedUnion('weightUnit', [
 ])
 
 const EquipmentFrontendUnions = z.intersection(EquipmentCategorySchema, EquipmentWeightsFrontendSchema)
+const EquipmentFrontendPostUnions = z.intersection(EquipmentCategoryPostSchema, EquipmentWeightsFrontendSchema)
 
 const EquipmentFrontendBaseSchema = EquipmentBaseSchema.extend({
   url: UrlFrontendSchema,
@@ -237,7 +239,7 @@ export const EquipmentFrontendPostAndPutSchema = z.intersection(EquipmentFronten
     (val) => (val ? true : false),
     z.boolean()
   )
-}), EquipmentFrontendUnions)
+}), EquipmentFrontendPostUnions)
 export type EquipmentFrontendPostAndPut = z.infer<typeof EquipmentFrontendPostAndPutSchema>
 
 

@@ -10,11 +10,13 @@ import {
 import { Equipment } from '../models/index.js';
 
 import {
-  type EquipmentPost,
   type EquipmentPut,
   EquipmentSchema,
   type Equipment as FullEquipment
 } from '@strength-inventory/schemas';
+import {
+  type EquipmentBackendPost
+} from '@strength-inventory/schemas/backend.ts';
 
 const equipmentRouter = Express.Router();
 
@@ -41,14 +43,14 @@ equipmentRouter.post(
   equipmentPostParser,
   ...isAdmin,
   async (
-    req: Request<unknown, unknown, EquipmentPost>,
+    req: Request<unknown, unknown, EquipmentBackendPost>,
     res: Response<FullEquipment>
   ) => {
     const equipment = await Equipment.create(req.body);
 
     /* Satisfy TS when it comes to weights' discriminated union. */
     const validatedEquipment = EquipmentSchema.parse(equipment);
-    return res.json(validatedEquipment);
+    return res.status(201).json(validatedEquipment);
   }
 );
 

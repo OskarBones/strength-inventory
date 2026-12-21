@@ -28,7 +28,6 @@ import {
   CityPutSchema,
   DistrictPostSchema,
   DistrictPutSchema,
-  EquipmentPostSchema,
   EquipmentPutSchema,
   type Gym as FullGym,
   GymEquipmentDeleteSchema,
@@ -46,6 +45,9 @@ import {
   UserSchema,
   type UserTokenPayload
 } from '@strength-inventory/schemas';
+import {
+  EquipmentBackendPostSchema
+} from '@strength-inventory/schemas/backend.ts';
 
 export function unknownEndpoint (_req: Request, res: Response) {
   res.status(404).send({ error: 'unknown endpoint' });
@@ -534,7 +536,7 @@ export function equipmentPostParser (
   next: NextFunction
 ) {
   try {
-    EquipmentPostSchema.parse(req.body);
+    EquipmentBackendPostSchema.parse(req.body);
     next();
   } catch (e: unknown) {
     next(e);

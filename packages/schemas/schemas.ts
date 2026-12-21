@@ -8,7 +8,7 @@ z.string() = empty strings accepted */
 
 // shared utils
 
-export const VERSION = '1.8.1';
+export const VERSION = '1.8.2';
 
 export const STRING_DEFAULT_LEN = 255;
 
@@ -387,35 +387,63 @@ const SystemSchema = z.object({
   category: z.literal('system'),
   subcategory: SystemCategorySchema
 })
+const SystemPostSchema = z.object({
+  category: z.literal('system'),
+  subcategory: SystemCategorySchema.exactOptional()
+})
 
 const BarOrPlateSchema = z.object({
   category: z.literal('barOrPlate'),
   subcategory: BarOrPlateCategorySchema
+})
+const BarOrPlatePostSchema = z.object({
+  category: z.literal('barOrPlate'),
+  subcategory: BarOrPlateCategorySchema.exactOptional()
 })
 
 const FreeWeightSchema = z.object({
   category: z.literal('freeWeight'),
   subcategory: FreeWeightCategorySchema
 })
+const FreeWeightPostSchema = z.object({
+  category: z.literal('freeWeight'),
+  subcategory: FreeWeightCategorySchema.exactOptional()
+})
 
 const HandleAttachmentSchema = z.object({
   category: z.literal('handleAttachment'),
   subcategory: HandleAttachmentCategorySchema
+})
+const HandleAttachmentPostSchema = z.object({
+  category: z.literal('handleAttachment'),
+  subcategory: HandleAttachmentCategorySchema.exactOptional()
 })
 
 const StrengthMachineSchema = z.object({
   category: z.literal('strengthMachine'),
   subcategory: StrengthMachineCategorySchema
 })
+const StrengthMachinePostSchema = z.object({
+  category: z.literal('strengthMachine'),
+  subcategory: StrengthMachineCategorySchema.exactOptional()
+})
 
 const AccessoryOrToolSchema = z.object({
   category: z.literal('accessoryOrTool'),
   subcategory: AccessoryOrToolCategorySchema
 })
+const AccessoryOrToolPostSchema = z.object({
+  category: z.literal('accessoryOrTool'),
+  subcategory: AccessoryOrToolCategorySchema.exactOptional()
+})
 
 const CardioSchema = z.object({
   category: z.literal('cardio'),
   subcategory: CardioCategorySchema
+})
+const CardioPostSchema = z.object({
+  category: z.literal('cardio'),
+  subcategory: CardioCategorySchema.exactOptional()
 })
 
 export const EquipmentCategorySchema = z.discriminatedUnion('category', [
@@ -426,6 +454,15 @@ export const EquipmentCategorySchema = z.discriminatedUnion('category', [
   StrengthMachineSchema,
   AccessoryOrToolSchema,
   CardioSchema
+])
+export const EquipmentCategoryPostSchema = z.discriminatedUnion('category', [
+  SystemPostSchema,
+  BarOrPlatePostSchema,
+  FreeWeightPostSchema,
+  HandleAttachmentPostSchema,
+  StrengthMachinePostSchema,
+  AccessoryOrToolPostSchema,
+  CardioPostSchema
 ])
 
 export const WeightSchema = z.number().positive().lte(MAX_WEIGHT)
@@ -473,11 +510,12 @@ const EquipmentWeightsSchema = z.discriminatedUnion('weightUnit', [
 ])
 
 const EquipmentUnions = z.intersection(EquipmentCategorySchema, EquipmentWeightsSchema)
+const EquipmentPostUnions = z.intersection(EquipmentCategoryPostSchema, EquipmentWeightsSchema)
 
 export const EquipmentSchema = z.intersection(EquipmentBaseSchema, EquipmentUnions)
 export type Equipment = z.infer<typeof EquipmentSchema>;
 
-export const EquipmentPostSchema = z.intersection(EquipmentBaseSchema
+export const EquipmentBasePostSchema = EquipmentBaseSchema
   .omit({
     createdAt: true,
     updatedAt: true
@@ -485,17 +523,19 @@ export const EquipmentPostSchema = z.intersection(EquipmentBaseSchema
   .exactPartial({
     id: true,
     visible: true,
+    maximumWeightType: true,
     url: true,
     notes: true
-  }), EquipmentUnions)
+  })
+
+export const EquipmentPostSchema = z.intersection(EquipmentBasePostSchema, EquipmentPostUnions)
 export type EquipmentPost = z.infer<typeof EquipmentPostSchema>
 
-/* With the contents of .extend, the two union schemas
-are disregarded at the schema level and
-validation of the resulting object as a whole
+/* .extend() disregards the two union schemas of Equipment.
+Consequentially, the complete validation of the resulting object
 is left on the shoulders of the ORM and DB.
-This is done to facilitate PUT requests with
-a freely selected set of fields. */
+This is done so that .exactPartial() can facilitate PUT requests
+with an arbitrary set of fields. */
 export const EquipmentPutSchema = EquipmentBaseSchema.omit({
   id: true,
   createdAt: true,

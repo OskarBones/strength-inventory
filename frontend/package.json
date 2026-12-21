@@ -1,6 +1,6 @@
 {
   "name": "frontend",
-  "version": "1.8.1",
+  "version": "1.8.2",
   "license": "GPL-3.0-or-later",
   "author": "Oskar Bones <oskarbones@pm.me> (https://oskaria.zone/)",
   "funding": [
@@ -18,8 +18,8 @@
   "scripts": {
     "dev": "vite",
     "test": "vitest run",
-    "build": "tsc -b && vite build",
-    "build:deploy": "tsc -b && vite build && cp -r dist ../backend/src",
+    "build": "tsc -b tsconfig.app.json && vite build",
+    "build:deploy": "tsc -b tsconfig.app.json && vite build && cp -r dist ../backend/src",
     "lint": "eslint .",
     "preview": "vite preview"
   },

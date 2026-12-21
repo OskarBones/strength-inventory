@@ -1,5 +1,17 @@
 import type { Hours } from '@strength-inventory/schemas';
 
+export const exampleDistrictPunavuori = {
+  id: 'cc8b3dd4-6344-406f-8765-b166aced7efe',
+  visible: true,
+  name: 'Punavuori',
+  referencePoint: 'Mikael Agricola Church',
+  latitude: 60.15820,
+  longitude: 24.93925,
+  cityId: '43517bf3-ba3b-4406-a61e-b632b3782bb9',
+  createdAt: new Date('2026-11-04T11:00:00.942Z'),
+  updatedAt: new Date('2026-11-04T11:30:00.942Z'),
+}
+
 export const exampleCityHEL = {
   id: '43517bf3-ba3b-4406-a61e-b632b3782bb9',
   visible: true,
@@ -10,7 +22,7 @@ export const exampleCityHEL = {
   country: 'FIN',
   createdAt: new Date('2026-11-04T10:00:00.942Z'),
   updatedAt: new Date('2026-11-04T10:30:00.942Z'),
-  districts: []
+  districts: [exampleDistrictPunavuori]
 }
 
 export const exampleCityCPH = {
@@ -120,4 +132,28 @@ export const exampleEquipmentBar = {
   weight: 20,
   maximumWeightType: 'load',
   outOfProduction: true
+}
+
+export const exampleUserAdmin = {
+  username: 'TheAdmin',
+  password: 'ThereIsOnlyWeightAndThoseTooWeakToLiftIt',
+  email: 'admin@strengthinventory.eu',
+  name: 'The Admin',
+  role: 'ADMIN'
+}
+
+export const exampleUserManager = {
+  username: 'TheGymOwner',
+  password: 'YourBodyIsTheOnlyPlaceYouHaveToLive',
+  email: 'manager@thebestgym.me',
+  name: 'The Gym Owner',
+  role: 'MANAGER'
+}
+
+export const exampleUserGymGoer = {
+  username: 'LashaTalakhadze',
+  password: 'ILiftThereforeIAm',
+  email: 'lasha@talakhadze.ge',
+  name: 'Lasha Talakhadze',
+  role: 'GYM-GOER'
 }

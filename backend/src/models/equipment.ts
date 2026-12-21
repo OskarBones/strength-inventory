@@ -41,7 +41,7 @@ class Equipment extends Model<
   declare name: string;
   declare generic: boolean;
   declare category: EquipmentCategory;
-  declare subcategory: string;
+  declare subcategory: CreationOptional<string>;
   declare manufacturer: string;
   declare code: string;
   declare weightUnit: EquipmentWeightUnit | null;
@@ -154,6 +154,7 @@ Equipment.init({
   },
   maximumWeightType: {
     type: DataTypes.ENUM(...EQUIPMENT_MAXIMUM_WEIGHT_TYPES),
+    defaultValue: 'load',
     validate: {
       isIn: [EQUIPMENT_MAXIMUM_WEIGHT_TYPES]
     }

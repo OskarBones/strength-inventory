@@ -9,10 +9,9 @@ import {
 } from 'vitest';
 import request from 'supertest';
 
-import { genSaltSync, hashSync } from 'bcrypt-ts';
-
+import { createExampleUsers, loginAdmin, loginGymGoer }
+  from './test_utils.ts';
 import app from '../index.js';
-import { login } from './test_utils.ts';
 
 import { Gym, User } from '../models/index.ts';
 
@@ -29,6 +28,7 @@ const initialGymCount = 2;  // the number of gyms created in beforeEach
 let token: string;
 let cookies: string;
 
+// this is minimalistic in only having the required fields
 const newGym = {
   name: 'Mayor\'s Gym',
   street: 'Porkkalankatu',
@@ -44,35 +44,7 @@ const newGym = {
 
 beforeAll(async () => {
   await User.truncate({ cascade: true });
-  let passwordHash: string;
-  const salt = genSaltSync(10);
-
-  passwordHash = hashSync('ThereIsOnlyWeightAndThoseTooWeakToLiftIt', salt);
-  await User.create({
-    username: 'TheAdmin',
-    email: 'admin@strengthinventory.eu',
-    passwordHash,
-    name: 'The Admin',
-    role: 'ADMIN'
-  });
-
-  passwordHash = hashSync('YourBodyIsTheOnlyPlaceYouHaveToLive', salt);
-  await User.create({
-    username: 'TheGymOwner',
-    email: 'manager@thebestgym.me',
-    passwordHash,
-    name: 'The Gym Owner',
-    role: 'MANAGER'
-  });
-
-  passwordHash = hashSync('ILiftThereforeIAm', salt);
-  await User.create({
-    username: 'LashaTalakhadze',
-    email: 'lasha@talakhadze.ge',
-    emailVerified: true,
-    passwordHash,
-    name: 'Lasha Talakhadze'
-  });
+  await createExampleUsers();
 });
 
 beforeEach(async () => {
@@ -98,10 +70,7 @@ test('GET all gyms correctly returns a json', async () => {
 describe('POST a new gym', () => {
   describe('as an admin', () => {
     beforeEach(async () => {
-      ({ token, cookies } = await login({
-        username: 'TheAdmin',
-        password: 'ThereIsOnlyWeightAndThoseTooWeakToLiftIt'
-      }));
+      ({ token, cookies } = await loginAdmin());
     });
 
     test('succeeds with valid required fields', async () => {
@@ -115,6 +84,7 @@ describe('POST a new gym', () => {
 
       const body = response.body as FullGym;
 
+      // check defaultValues
       expect(body.openingHoursEveryone).toEqual(emptyOpeningHours);
       expect(body.openingHoursMembers).toEqual(emptyOpeningHours);
       expect(body.openingHoursExceptions).toEqual({ data: [] });
@@ -402,10 +372,7 @@ describe('POST a new gym', () => {
   });
 
   test('fails as a gym-goer', async () => {
-    ({ token, cookies } = await login({
-      username: 'LashaTalakhadze',
-      password: 'ILiftThereforeIAm'
-    }));
+    ({ token, cookies } = await loginGymGoer());
 
     await request(app)
       .post('/api/gyms')
@@ -418,10 +385,7 @@ describe('POST a new gym', () => {
 
 describe('DELETE a gym', () => {
   test('succeeds as an admin', async () => {
-    ({ token, cookies } = await login({
-      username: 'TheAdmin',
-      password: 'ThereIsOnlyWeightAndThoseTooWeakToLiftIt'
-    }));
+    ({ token, cookies } = await loginAdmin());
 
     const startResponse = await request(app)
       .get('/api/gyms');
@@ -429,7 +393,7 @@ describe('DELETE a gym', () => {
     expect(startResponse.body).toHaveLength(initialGymCount);
 
     const gymToDelete: FullGym | null = await Gym.findOne({
-      where: { name: 'Fitness24Seven Helsinki Punavuori' }
+      where: { name: exampleGymF24S.name }
     });
     assert.isNotNull(gymToDelete);
 
@@ -446,13 +410,10 @@ describe('DELETE a gym', () => {
   });
 
   test('fails as a gym-goer', async () => {
-    ({ token, cookies } = await login({
-      username: 'LashaTalakhadze',
-      password: 'ILiftThereforeIAm'
-    }));
+    ({ token, cookies } = await loginGymGoer());
 
     const gymToDelete: FullGym | null = await Gym.findOne({
-      where: { name: 'Fitness24Seven Helsinki Punavuori' }
+      where: { name: exampleGymF24S.name }
     });
     assert.isNotNull(gymToDelete);
 

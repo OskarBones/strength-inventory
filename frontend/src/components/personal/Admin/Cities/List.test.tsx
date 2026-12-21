@@ -42,7 +42,7 @@ describe('Admin list for City', () => {
     await screen.findByRole('list');
 
     expect(screen
-      .getByRole('button', { name: `${exampleCityHEL.name} (0 districts)` }));
+      .getByRole('button', { name: `${exampleCityHEL.name} (1 districts)` }));
   });
 
   test('sets selectedCityId when a city is clicked', async () => {
@@ -64,7 +64,7 @@ describe('Admin list for City', () => {
     await screen.findByRole('list');
 
     const cityToSelect = screen
-      .getByRole('button', { name: `${exampleCityHEL.name} (0 districts)` });
+      .getByRole('button', { name: `${exampleCityHEL.name} (1 districts)` });
     await user.click(cityToSelect);
 
     expect(setSelectedCityId).toHaveBeenCalledWith(exampleCityHEL.id);
@@ -80,7 +80,7 @@ describe('Admin list for City', () => {
           search=''
           setSearch={vi.fn()}
           cities={[exampleCityHEL, exampleCityCPH]}
-          selectedCityId={exampleCityHEL.id}
+          selectedCityId={exampleCityCPH.id}
           setSelectedCityId={vi.fn()}
           setFormMode={vi.fn()}
         />
@@ -89,7 +89,7 @@ describe('Admin list for City', () => {
       await screen.findByRole('list');
 
       const selectedCity = screen
-        .getByRole('button', { name: `${exampleCityHEL.name} (0 districts)` });
+        .getByRole('button', { name: `${exampleCityCPH.name} (0 districts)` });
       expect(selectedCity).toBePressed();
       const deleteButton = screen.getByRole('button', { name: 'delete' });
       expect(deleteButton).toBeEnabled();
@@ -101,9 +101,31 @@ describe('Admin list for City', () => {
         Since those two cannot be imported from within AuthProvider,
         this test only checks the id argument. */
         expect.objectContaining({
-          id: exampleCityHEL.id
+          id: exampleCityCPH.id
         })
       );
+    });
+
+    test('disallows deleting a selected city with districts', async () => {
+      render(
+        <List
+          scrollTopRef={scrollTopRef}
+          search=''
+          setSearch={vi.fn()}
+          cities={[exampleCityHEL, exampleCityCPH]}
+          selectedCityId={exampleCityHEL.id}
+          setSelectedCityId={vi.fn()}
+          setFormMode={vi.fn()}
+        />
+      );
+
+      await screen.findByRole('list');
+
+      const selectedCity = screen
+        .getByRole('button', { name: `${exampleCityHEL.name} (1 districts)` });
+      expect(selectedCity).toBePressed();
+      const deleteButton = screen.getByRole('button', { name: 'delete' });
+      expect(deleteButton).toBeDisabled();
     });
   });
 });
