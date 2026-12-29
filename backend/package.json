@@ -17,8 +17,8 @@
   "type": "module",
   "repository": "github:OskarBones/strength-inventory",
   "scripts": {
-    "tsc": "tsc -b && npm run sentry:sourcemaps",
-    "tsc:scripts": "tsc -b tsconfig.app.json",
+    "tsc": "tsc -b tsconfig.app.json && npm run sentry:sourcemaps",
+    "tsc:scripts": "tsc -b tsconfig.scripts.json",
     "seed:admin": "tsx scripts/create-admin-on-startup.ts",
     "cleanup:sessions": "tsx scripts/delete-expired-sessions.ts",
     "dev": "npm run seed:admin && cross-env NODE_ENV=development tsx --import ./instrument.ts --watch src/index.ts",

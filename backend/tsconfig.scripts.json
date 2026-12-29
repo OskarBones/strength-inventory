@@ -1,0 +1,7 @@
+{
+  "extends": "./tsconfig.base.json",
+  "include": ["scripts/**/*"],
+  "references": [
+    { "path": "./tsconfig.app.json" }
+  ]
+}
