@@ -30,7 +30,21 @@ interface FormElementProps {
     longitude: string;
     url: string;
     location: string;
-    equipmentVisible: boolean;
+    squatPositions: string,
+    benchPresses: string,
+    smiths: string,
+    trapBars: string,
+    strengthMachines: string,
+    adjustableCableStations: string,
+    fixedCableStations: string,
+    veryLightPlates: boolean,
+    cardioMachines: string,
+    groupClasses: boolean,
+    builtInLocksInLockers: boolean,
+    coffee: boolean,
+    snacks: boolean,
+    massageChair: boolean,
+    facilitiesVisible: boolean;
     membershipsVisible: boolean;
     openingHoursVisible: boolean;
     notes: string;
@@ -49,7 +63,21 @@ interface FormElementProps {
     longitude: string;
     url: string;
     location: string;
-    equipmentVisible: boolean;
+    squatPositions: string,
+    benchPresses: string,
+    smiths: string,
+    trapBars: string,
+    strengthMachines: string,
+    adjustableCableStations: string,
+    fixedCableStations: string,
+    veryLightPlates: boolean,
+    cardioMachines: string,
+    groupClasses: boolean,
+    builtInLocksInLockers: boolean,
+    coffee: boolean,
+    snacks: boolean,
+    massageChair: boolean,
+    facilitiesVisible: boolean;
     membershipsVisible: boolean;
     openingHoursVisible: boolean;
     notes: string;
@@ -80,7 +108,7 @@ export default function FormElement (
     <form
       action={dispatchAction}
       autoComplete='off'
-      className='flex flex-col gap-3'
+      className='flex flex-col gap-4'
     >
       <div className='flex flex-col gap-1'>
         <VisibleButton
@@ -299,6 +327,304 @@ export default function FormElement (
         <p>* = required</p>
       </div>
 
+      <div className='flex flex-col'>
+        <h4 className='text-sm font-bold'>facilities</h4>
+
+        <div className='flex'>
+          <div className='flex flex-col gap-0.5 px-0.5 w-1/2'>
+            <div className='flex gap-1 items-center'>
+              <label
+                htmlFor='squatPositions'
+                className='facilities-label'
+              >
+                squat positions
+              </label>
+              <input
+                id='squatPositions'
+                name='squatPositions'
+                type='number'
+                value={gym.squatPositions}
+                min={0}
+                step={1}
+                className='form-input facilities-number-input'
+                onChange={(event) => {
+                  setGym({ ...gym, squatPositions: event.target.value });
+                }}
+              />
+            </div>
+
+            <div className='flex gap-1 items-center'>
+              <label
+                htmlFor='benchPresses'
+                className='facilities-label'
+              >
+                bench presses
+              </label>
+              <input
+                id='benchPresses'
+                name='benchPresses'
+                type='number'
+                value={gym.benchPresses}
+                min={0}
+                step={1}
+                className='form-input facilities-number-input'
+                onChange={(event) => {
+                  setGym({ ...gym, benchPresses: event.target.value });
+                }}
+              />
+            </div>
+
+            <div className='flex gap-1 items-center'>
+              <label
+                htmlFor='smiths'
+                className='facilities-label'
+              >
+                smiths
+              </label>
+              <input
+                id='smiths'
+                name='smiths'
+                type='number'
+                value={gym.smiths}
+                min={0}
+                step={1}
+                className='form-input facilities-number-input'
+                onChange={(event) => {
+                  setGym({ ...gym, smiths: event.target.value });
+                }}
+              />
+            </div>
+
+            <div className='flex gap-1 items-center'>
+              <label
+                htmlFor='trapBars'
+                className='facilities-label'
+              >
+                trap bars
+              </label>
+              <input
+                id='trapBars'
+                name='trapBars'
+                type='number'
+                value={gym.trapBars}
+                min={0}
+                step={1}
+                className='form-input facilities-number-input'
+                onChange={(event) => {
+                  setGym({ ...gym, trapBars: event.target.value });
+                }}
+              />
+            </div>
+
+            <div className='flex gap-1 items-center'>
+              <label
+                htmlFor='strengthMachines'
+                className='facilities-label'
+              >
+                strength machines
+              </label>
+              <input
+                id='strengthMachines'
+                name='strengthMachines'
+                type='number'
+                value={gym.strengthMachines}
+                min={0}
+                step={1}
+                className='form-input facilities-number-input'
+                onChange={(event) => {
+                  setGym({ ...gym, strengthMachines: event.target.value });
+                }}
+              />
+            </div>
+
+            <div className='flex gap-1 items-center'>
+              <label
+                htmlFor='adjustableCableStations'
+                className='facilities-label'
+              >
+                adjustable cable stations
+              </label>
+              <input
+                id='adjustableCableStations'
+                name='adjustableCableStations'
+                type='number'
+                value={gym.adjustableCableStations}
+                min={0}
+                step={1}
+                className='form-input facilities-number-input'
+                onChange={(event) => {
+                  setGym({
+                    ...gym,
+                    adjustableCableStations: event.target.value
+                  });
+                }}
+              />
+            </div>
+
+            <div className='flex gap-1 items-center'>
+              <label
+                htmlFor='fixedCableStations'
+                className='facilities-label'
+              >
+                fixed cable stations
+              </label>
+              <input
+                id='fixedCableStations'
+                name='fixedCableStations'
+                type='number'
+                value={gym.fixedCableStations}
+                min={0}
+                step={1}
+                className='form-input facilities-number-input'
+                onChange={(event) => {
+                  setGym({ ...gym, fixedCableStations: event.target.value });
+                }}
+              />
+            </div>
+
+            <div className='flex gap-1 items-center'>
+              <label
+                htmlFor='cardioMachines'
+                className='facilities-label'
+              >
+                cardio machines
+              </label>
+              <input
+                id='cardioMachines'
+                name='cardioMachines'
+                type='number'
+                value={gym.cardioMachines}
+                min={0}
+                step={1}
+                className='form-input facilities-number-input'
+                onChange={(event) => {
+                  setGym({ ...gym, cardioMachines: event.target.value });
+                }}
+              />
+            </div>
+          </div>
+
+          <div className='flex flex-col gap-0.5 px-0.5 w-1/2'>
+            <div className='flex gap-1 items-center'>
+              <label
+                htmlFor='veryLightPlates'
+                className='facilities-label'
+              >
+                very light plates
+              </label>
+              <input
+                id='veryLightPlates'
+                name='veryLightPlates'
+                type='checkbox'
+                value='veryLightPlates'
+                checked={gym.veryLightPlates}
+                onChange={() => {
+                  setGym({ ...gym, veryLightPlates: !gym.veryLightPlates });
+                }}
+              />
+            </div>
+
+            <div className='flex gap-1 items-center'>
+              <label
+                htmlFor='groupClasses'
+                className='facilities-label'
+              >
+                group classes
+              </label>
+              <input
+                id='groupClasses'
+                name='groupClasses'
+                type='checkbox'
+                value='groupClasses'
+                checked={gym.groupClasses}
+                onChange={() => {
+                  setGym({ ...gym, groupClasses: !gym.groupClasses });
+                }}
+              />
+            </div>
+
+            <div className='flex gap-1 items-center'>
+              <label
+                htmlFor='builtInLocksInLockers'
+                className='facilities-label'
+              >
+                built-in locks in lockers
+              </label>
+              <input
+                id='builtInLocksInLockers'
+                name='builtInLocksInLockers'
+                type='checkbox'
+                value='builtInLocksInLockers'
+                checked={gym.builtInLocksInLockers}
+                onChange={() => {
+                  setGym({
+                    ...gym,
+                    builtInLocksInLockers: !gym.builtInLocksInLockers
+                  });
+                }}
+              />
+            </div>
+
+            <div className='flex gap-1 items-center'>
+              <label
+                htmlFor='coffee'
+                className='facilities-label'
+              >
+                coffee
+              </label>
+              <input
+                id='coffee'
+                name='coffee'
+                type='checkbox'
+                value='coffee'
+                checked={gym.coffee}
+                onChange={() => {
+                  setGym({ ...gym, coffee: !gym.coffee });
+                }}
+              />
+            </div>
+
+            <div className='flex gap-1 items-center'>
+              <label
+                htmlFor='snacks'
+                className='facilities-label'
+              >
+                snacks
+              </label>
+              <input
+                id='snacks'
+                name='snacks'
+                type='checkbox'
+                value='snacks'
+                checked={gym.snacks}
+                onChange={() => {
+                  setGym({ ...gym, snacks: !gym.snacks });
+                }}
+              />
+            </div>
+
+            <div className='flex gap-1 items-center'>
+              <label
+                htmlFor='massageChair'
+                className='facilities-label'
+              >
+                massage chair
+              </label>
+              <input
+                id='massageChair'
+                name='massageChair'
+                type='checkbox'
+                value='massageChair'
+                checked={gym.massageChair}
+                onChange={() => {
+                  setGym({ ...gym, massageChair: !gym.massageChair });
+                }}
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div className='flex flex-col gap-2'>
         <h4>
           {iconMode
@@ -431,22 +757,22 @@ export default function FormElement (
         </h4>
         <div className='flex gap-1'>
           <label
-            htmlFor='equipmentVisible'
+            htmlFor='facilitiesVisible'
             hidden={formMode === 'create'}
           >
             {iconMode
               ? <span className='flex w-5 text-base'><CgGym /></span>
-              : <span className='flex w-35'>equipment visible</span>}
+              : <span className='flex w-35'>facilities visible</span>}
           </label>
           <input
-            id='equipmentVisible'
-            name='equipmentVisible'
+            id='facilitiesVisible'
+            name='facilitiesVisible'
             type='checkbox'
             value='visible'
-            checked={gym.equipmentVisible}
+            checked={gym.facilitiesVisible}
             hidden={formMode === 'create'}
             onChange={() => {
-              setGym({ ...gym, equipmentVisible: !gym.equipmentVisible });
+              setGym({ ...gym, facilitiesVisible: !gym.facilitiesVisible });
             }}
           />
         </div>

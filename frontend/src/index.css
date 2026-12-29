@@ -53,6 +53,12 @@
     enabled:hover:bg-background dark:enabled:hover:bg-background-dark
     enabled:active:font-bold
   }
+  .facilities-label {
+    @apply flex items-center w-20 h-8
+  }
+  .facilities-number-input {
+    @apply w-12 h-5
+  }
 }
 
 /* Toggle dark mode based on 'dark' class */

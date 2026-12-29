@@ -71,7 +71,7 @@ export const exampleGymF24S = {
   url: 'https://fi.fitness24seven.com/kuntokeskuksemme/etsi-salisi/helsinki-punavuori',
   location: 'https://www.google.com/maps/place/Fitness24Seven+Helsinki+Punavuori/@60.1647969,24.9326237,19.01z/data=!4m6!3m5!1s0x46920bcaeb2bc167:0xbedf5caef2f05ba3!8m2!3d60.1647997!4d24.9328236!16s%2Fg%2F1pv1c151d?entry=ttu&g_ep=EgoyMDI2MDYyOS4wIKXMDSoASAFQAw%3D%3D',
   openingHoursMembers: aroundTheClockOpeningHours as Hours,
-  equipmentVisible: true,
+  facilitiesVisible: true,
   membershipsVisible: true,
   openingHoursVisible: true,
   notes: 'Membership required to get in.'
@@ -98,7 +98,7 @@ export const exampleGymELIXIA = {
     SA: ['08:00', '20:00'],
     SU: ['08:00', '20:00']
   } as Hours,
-  equipmentVisible: true,
+  facilitiesVisible: true,
   membershipsVisible: true,
   openingHoursVisible: true,
   notes: 'A lot of natural light.'

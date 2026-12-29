@@ -1,19 +1,19 @@
 # strength inventory
-**Web application for finding and comparing gym equipment, memberships and opening hours.**
+**Web application for finding and comparing gyms based on facilites, memberships and opening hours.**
 
 ## Status
 Preview release is [LIVE](https://official--strength-inventory--dlwys4lx2t96.code.run) and under development.
 
-## Features
+## Current features
 - Get a list of gyms by city and sort them by distance to a district within that city
-- Conveniently browse equipment, memberships and opening hours of gyms without ever leaving the list
+- Conveniently browse facilities, memberships and opening hours of gyms without ever leaving the list
 - Responsive design ensures a good experience on all screen sizes
 - Light and Dark Mode available
-- Experimental Icon Mode
-- Admins: A comprehensive admin panel facilitates all database operations
+- Experimental Icon Mode that covers most of the site
+- For admins: Comprehensive admin panel facilitates all database operations
 
 ## Stack
-Frontend: **React** with **TanStack Router** and **TanStack Query**. All components are hand-made using **tailwindcss**.
+Frontend: **React** with **TanStack Router** and **TanStack Query**. All designs are hand-made using **tailwindcss**.
 
 Backend: **Express** with **Sequelize** for ORM
 
@@ -28,11 +28,14 @@ Prioritized database: **PostgreSQL** (Postgres-specific implementations are avoi
 - Patches turn into minor releases if something new is added for the end-user, and major releases represent significant milestones
 - The English language, metric units and international/EU links take precedence until internationalization is implemented
 
-## Towards v2.0
-strength inventory was born as a university course project with v1.0 being the submitted version. There is one thing v1.x versions fail to facilitate: **database scalability**. Collecting data to this website requires a considerable amount of field work. For each of the four gyms currently in the database, I spent a total of several hours on-site taking photos of everything the location had available. While this is certainly doable across several visits, there needs to be a faster option if this website is ever to become useful.
+## Towards v2
+strength inventory was born in August 2025 as a university course project with v1.0.0 of July 2026 being the submitted version. Solid foundations were laid, but the available development time was insufficient for making an application that was able to provide measurable real-world value. v2 is set to create such potential by making the database of gyms scalable in practice and presenting information in a digestible way. 
 
-The solution to this problem is giving gyms **tiers of information**. All the currently added gyms represent the highest tier with each and every piece of equipment added. Below this tier, there will be a few lower tiers which require only certain types of equipment to be counted. This approach provides two benefits: New gyms will be faster to add and the process of collecting data is given clear guidelines with the tiers serving as steps.
+Here's how I currently see the main parts of the roadmap shaping up:
+Q1/2027 – Continue working on essential data models and rebuild frontend filters from the ground-up
+Q2/2027 – Start populating the database and keep updating the source code based on lessons learned
+Q3/2027 – v2 release
 
-In addition to working towards these tiers, v1.x updates will continue to strengthen the foundations of strength inventory by optimizing existing code and adding essential features. The goal is for v2.0 to be a useful product with potential to empower people in their fitness journeys by means of information.
+All in all, I'm expecting v2 to be a useful prototype that clearly displays the vision I have for this application.
 
 -Oskar

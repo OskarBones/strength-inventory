@@ -1,0 +1,1 @@
+GymEquipment is currently an unused component.

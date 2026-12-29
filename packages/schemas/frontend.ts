@@ -26,6 +26,15 @@ export interface NotificationProps {
   message: string
 }
 
+const formCheckboxSchema = z.preprocess(
+  (val) => (val ? true : false),
+  z.boolean()
+)
+
+const formRequiredNonnegativeIntSchema = z.preprocess((val) => {
+  return(Number(val))
+}, z.int().nonnegative())
+
 const UrlFrontendSchema = z.preprocess(
   (val) => (val === '' ? null : val),
   z.url().nullable()
@@ -63,10 +72,7 @@ export const CityFrontendPostAndPutSchema = CityFrontendBaseSchema
   updatedAt: true
 })
 .extend({
-  visible: z.preprocess(
-    (val) => (val ? true : false),
-    z.boolean()
-  )
+  visible: formCheckboxSchema
 })
 export type CityFrontendPostAndPut = z.infer<typeof CityFrontendPostAndPutSchema>;
 
@@ -87,10 +93,7 @@ export const DistrictFrontendPostAndPutSchema = DistrictFrontendBaseSchema
   updatedAt: true
 })
 .extend({
-  visible: z.preprocess(
-    (val) => (val ? true : false),
-    z.boolean()
-  )
+  visible: formCheckboxSchema
 })
 export type DistrictFrontendPostAndPut = z.infer<typeof DistrictFrontendPostAndPutSchema>
 
@@ -227,18 +230,9 @@ export const EquipmentFrontendPostAndPutSchema = z.intersection(EquipmentFronten
   updatedAt: true
 })
 .extend({
-  visible: z.preprocess(
-    (val) => (val ? true : false),
-    z.boolean()
-  ),
-  generic: z.preprocess(
-    (val) => (val ? true : false),
-    z.boolean()
-  ),
-  outOfProduction: z.preprocess(
-    (val) => (val ? true : false),
-    z.boolean()
-  )
+  visible: formCheckboxSchema,
+  generic: formCheckboxSchema,
+  outOfProduction: formCheckboxSchema
 }), EquipmentFrontendPostUnions)
 export type EquipmentFrontendPostAndPut = z.infer<typeof EquipmentFrontendPostAndPutSchema>
 
@@ -337,10 +331,7 @@ export const MembershipFrontendPostAndPutSchema = z.intersection(MembershipFront
   updatedAt: true
 })
 .extend({
-  visible: z.preprocess(
-    (val) => (val ? true : false),
-    z.boolean()
-  ),
+  visible: formCheckboxSchema,
   visits: z.preprocess((val) => {
     if (typeof val === 'string') {
       if (val) {
@@ -377,6 +368,20 @@ const GymFrontendBaseSchema = GymSchema.extend({
   ),
   latitude: LatitudeFrontendSchema,
   longitude: LongitudeFrontendSchema,
+  squatPositions: formRequiredNonnegativeIntSchema,
+  benchPresses: formRequiredNonnegativeIntSchema,
+  smiths: formRequiredNonnegativeIntSchema,
+  trapBars: formRequiredNonnegativeIntSchema,
+  strengthMachines: formRequiredNonnegativeIntSchema,
+  adjustableCableStations: formRequiredNonnegativeIntSchema,
+  fixedCableStations: formRequiredNonnegativeIntSchema,
+  veryLightPlates: formCheckboxSchema,
+  cardioMachines: formRequiredNonnegativeIntSchema,
+  groupClasses: formCheckboxSchema,
+  builtInLocksInLockers: formCheckboxSchema,
+  coffee: formCheckboxSchema,
+  snacks: formCheckboxSchema,
+  massageChair: formCheckboxSchema,
   url: UrlFrontendSchema,
   notes: NullableStringFrontendSchema
 }) 
@@ -408,18 +413,9 @@ export const GymFrontendPostAndPutSchema = GymFrontendBaseSchema
   updatedAt: true
 })
 .extend({
-  equipmentVisible: z.preprocess(
-    (val) => (val ? true : false),
-    z.boolean()
-  ),
-  membershipsVisible: z.preprocess(
-    (val) => (val ? true : false),
-    z.boolean()
-  ),
-  openingHoursVisible: z.preprocess(
-    (val) => (val ? true : false),
-    z.boolean()
-  ),
+  facilitiesVisible: formCheckboxSchema,
+  membershipsVisible: formCheckboxSchema,
+  openingHoursVisible: formCheckboxSchema,
 })
 export type GymFrontendPostAndPut = z.infer<typeof GymFrontendPostAndPutSchema>;
 

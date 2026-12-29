@@ -38,12 +38,26 @@ class Gym extends Model<InferAttributes<Gym>, InferCreationAttributes<Gym>> {
   declare country: string;
   declare latitude: number;
   declare longitude: number;
+  declare squatPositions: CreationOptional<number>;
+  declare benchPresses: CreationOptional<number>;
+  declare smiths: CreationOptional<number>;
+  declare trapBars: CreationOptional<number>;
+  declare strengthMachines: CreationOptional<number>;
+  declare adjustableCableStations: CreationOptional<number>;
+  declare fixedCableStations: CreationOptional<number>;
+  declare veryLightPlates: CreationOptional<boolean>;
+  declare cardioMachines: CreationOptional<number>;
+  declare groupClasses: CreationOptional<boolean>;
+  declare builtInLocksInLockers: CreationOptional<boolean>;
+  declare coffee: CreationOptional<boolean>;
+  declare snacks: CreationOptional<boolean>;
+  declare massageChair: CreationOptional<boolean>;
   declare openingHoursEveryone: CreationOptional<Hours>;
   declare openingHoursMembers: CreationOptional<Hours>;
   declare openingHoursExceptions: CreationOptional<HoursExceptions>;
   declare url: string | null;
   declare location: string;
-  declare equipmentVisible: CreationOptional<boolean>;
+  declare facilitiesVisible: CreationOptional<boolean>;
   declare membershipsVisible: CreationOptional<boolean>;
   declare openingHoursVisible: CreationOptional<boolean>;
   declare notes: string | null;
@@ -139,6 +153,100 @@ Gym.init({
       min: -180
     }
   },
+  squatPositions: {
+    type: DataTypes.INTEGER,
+    allowNull: false,
+    defaultValue: 0,
+    validate: {
+      min: 0
+    }
+  },
+  benchPresses: {
+    type: DataTypes.INTEGER,
+    allowNull: false,
+    defaultValue: 0,
+    validate: {
+      min: 0
+    }
+  },
+  smiths: {
+    type: DataTypes.INTEGER,
+    allowNull: false,
+    defaultValue: 0,
+    validate: {
+      min: 0
+    }
+  },
+  trapBars: {
+    type: DataTypes.INTEGER,
+    allowNull: false,
+    defaultValue: 0,
+    validate: {
+      min: 0
+    }
+  },
+  strengthMachines: {
+    type: DataTypes.INTEGER,
+    allowNull: false,
+    defaultValue: 0,
+    validate: {
+      min: 0
+    }
+  },
+  adjustableCableStations: {
+    type: DataTypes.INTEGER,
+    allowNull: false,
+    defaultValue: 0,
+    validate: {
+      min: 0
+    }
+  },
+  fixedCableStations: {
+    type: DataTypes.INTEGER,
+    allowNull: false,
+    defaultValue: 0,
+    validate: {
+      min: 0
+    }
+  },
+  veryLightPlates: {
+    type: DataTypes.BOOLEAN,
+    allowNull: false,
+    defaultValue: false
+  },
+  cardioMachines: {
+    type: DataTypes.INTEGER,
+    allowNull: false,
+    defaultValue: 0,
+    validate: {
+      min: 0
+    }
+  },
+  groupClasses: {
+    type: DataTypes.BOOLEAN,
+    allowNull: false,
+    defaultValue: false
+  },
+  builtInLocksInLockers: {
+    type: DataTypes.BOOLEAN,
+    allowNull: false,
+    defaultValue: false
+  },
+  coffee: {
+    type: DataTypes.BOOLEAN,
+    allowNull: false,
+    defaultValue: false
+  },
+  snacks: {
+    type: DataTypes.BOOLEAN,
+    allowNull: false,
+    defaultValue: false
+  },
+  massageChair: {
+    type: DataTypes.BOOLEAN,
+    allowNull: false,
+    defaultValue: false
+  },
   openingHoursEveryone: {
     type: DataTypes.JSON,
     allowNull: false,
@@ -185,7 +293,7 @@ Gym.init({
       len: [1, GYM_LOCATION_MAX_LEN]
     }
   },
-  equipmentVisible: {
+  facilitiesVisible: {
     type: DataTypes.BOOLEAN,
     allowNull: false,
     defaultValue: false

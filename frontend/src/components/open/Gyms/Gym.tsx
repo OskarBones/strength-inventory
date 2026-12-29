@@ -129,10 +129,10 @@ export default function Gym ({ gym }: { gym: GymWithDistance }) {
         >
           <GymExtensionButton
             activeExtension={activeExtension}
-            disabled={!gym.equipmentVisible}
+            disabled={!gym.facilitiesVisible}
             handleToggle={handleToggle}
             gymId={gym.id}
-            title='equipment'
+            title='facilities'
           />
           <GymExtensionButton
             activeExtension={activeExtension}

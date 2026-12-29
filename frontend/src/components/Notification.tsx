@@ -26,10 +26,10 @@ export default function Notification ({ type, message }:
 
   return (
     <button
-      tabIndex={-1} // make untabbable
+      tabIndex={-1}  // make untabbable
       className={`
         absolute inset-x-4 bottom-10 md:mx-25
-        border rounded-3xl p-3 h-15 transition
+        border rounded-3xl p-3 h-15 dark:text-primary-text-dark transition
         ${type === 'success'
       ? 'bg-green dark:bg-green-dark'
       : ''}

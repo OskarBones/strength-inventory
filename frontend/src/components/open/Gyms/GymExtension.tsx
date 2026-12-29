@@ -1,4 +1,4 @@
-import GymEquipment from './GymEquipment/Index';
+import GymFacilities from './GymFacilities';
 import GymMemberships from './GymMemberships/Index';
 import GymOpeningHours from './GymOpeningHours/Index';
 
@@ -16,9 +16,9 @@ export default function GymExtension (
     return null;
   }
 
-  if (activeExtension === 'equipment') {
+  if (activeExtension === 'facilities') {
     return (
-      <GymEquipment gym={gym} />
+      <GymFacilities gym={gym} />
     );
   }
 

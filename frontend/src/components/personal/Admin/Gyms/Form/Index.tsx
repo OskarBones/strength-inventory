@@ -162,7 +162,21 @@ export default function Form (
     longitude: '',
     url: '',
     location: '',
-    equipmentVisible: false,
+    squatPositions: '0',
+    benchPresses: '0',
+    smiths: '0',
+    trapBars: '0',
+    strengthMachines: '0',
+    adjustableCableStations: '0',
+    fixedCableStations: '0',
+    veryLightPlates: false,
+    cardioMachines: '0',
+    groupClasses: false,
+    builtInLocksInLockers: false,
+    coffee: false,
+    snacks: false,
+    massageChair: false,
+    facilitiesVisible: false,
     membershipsVisible: false,
     openingHoursVisible: false,
     notes: ''
@@ -180,7 +194,21 @@ export default function Form (
     longitude: '',
     url: '',
     location: '',
-    equipmentVisible: false,
+    squatPositions: '0',
+    benchPresses: '0',
+    smiths: '0',
+    trapBars: '0',
+    strengthMachines: '0',
+    adjustableCableStations: '0',
+    fixedCableStations: '0',
+    veryLightPlates: false,
+    cardioMachines: '0',
+    groupClasses: false,
+    builtInLocksInLockers: false,
+    coffee: false,
+    snacks: false,
+    massageChair: false,
+    facilitiesVisible: false,
     membershipsVisible: false,
     openingHoursVisible: false,
     notes: ''
@@ -296,7 +324,21 @@ export default function Form (
       openingHoursExceptions,
       url,
       location,
-      equipmentVisible,
+      squatPositions,
+      benchPresses,
+      smiths,
+      trapBars,
+      strengthMachines,
+      adjustableCableStations,
+      fixedCableStations,
+      veryLightPlates,
+      cardioMachines,
+      groupClasses,
+      builtInLocksInLockers,
+      coffee,
+      snacks,
+      massageChair,
+      facilitiesVisible,
       membershipsVisible,
       openingHoursVisible,
       notes
@@ -319,7 +361,37 @@ export default function Form (
         : '',
       url: url ?? '',
       location: location,
-      equipmentVisible: equipmentVisible,
+      squatPositions: squatPositions
+        ? String(squatPositions)
+        : '0',
+      benchPresses: benchPresses
+        ? String(benchPresses)
+        : '0',
+      smiths: smiths
+        ? String(smiths)
+        : '0',
+      trapBars: trapBars
+        ? String(trapBars)
+        : '0',
+      strengthMachines: strengthMachines
+        ? String(strengthMachines)
+        : '0',
+      adjustableCableStations: adjustableCableStations
+        ? String(adjustableCableStations)
+        : '0',
+      fixedCableStations: fixedCableStations
+        ? String(fixedCableStations)
+        : '0',
+      veryLightPlates: veryLightPlates,
+      cardioMachines: cardioMachines
+        ? String(cardioMachines)
+        : '0',
+      groupClasses: groupClasses,
+      builtInLocksInLockers: builtInLocksInLockers,
+      coffee: coffee,
+      snacks: snacks,
+      massageChair: massageChair,
+      facilitiesVisible: facilitiesVisible,
       membershipsVisible: membershipsVisible,
       openingHoursVisible: openingHoursVisible,
       notes: notes ?? ''
@@ -341,7 +413,37 @@ export default function Form (
         : '',
       url: url ?? '',
       location: location,
-      equipmentVisible: equipmentVisible,
+      squatPositions: squatPositions
+        ? String(squatPositions)
+        : '0',
+      benchPresses: benchPresses
+        ? String(benchPresses)
+        : '0',
+      smiths: smiths
+        ? String(smiths)
+        : '0',
+      trapBars: trapBars
+        ? String(trapBars)
+        : '0',
+      strengthMachines: strengthMachines
+        ? String(strengthMachines)
+        : '0',
+      adjustableCableStations: adjustableCableStations
+        ? String(adjustableCableStations)
+        : '0',
+      fixedCableStations: fixedCableStations
+        ? String(fixedCableStations)
+        : '0',
+      veryLightPlates: veryLightPlates,
+      cardioMachines: cardioMachines
+        ? String(cardioMachines)
+        : '0',
+      groupClasses: groupClasses,
+      builtInLocksInLockers: builtInLocksInLockers,
+      coffee: coffee,
+      snacks: snacks,
+      massageChair: massageChair,
+      facilitiesVisible: facilitiesVisible,
       membershipsVisible: membershipsVisible,
       openingHoursVisible: openingHoursVisible,
       notes: notes ?? ''

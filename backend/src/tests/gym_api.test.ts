@@ -88,7 +88,7 @@ describe('POST a new gym', () => {
       expect(body.openingHoursEveryone).toEqual(emptyOpeningHours);
       expect(body.openingHoursMembers).toEqual(emptyOpeningHours);
       expect(body.openingHoursExceptions).toEqual({ data: [] });
-      expect(body.equipmentVisible).toEqual(false);
+      expect(body.facilitiesVisible).toEqual(false);
       expect(body.membershipsVisible).toEqual(false);
       expect(body.openingHoursVisible).toEqual(false);
     });
