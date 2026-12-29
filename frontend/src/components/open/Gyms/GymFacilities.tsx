@@ -41,6 +41,7 @@ export default function GymFacilities ({ gym }: { gym: GymFrontendGet }) {
             label='fixed cable stations' count={gym.fixedCableStations}
           />
           <NumberValue label='trap bars' count={gym.trapBars} />
+          <NumberValue label='cardio machines' count={gym.cardioMachines} />
         </ul>
         <ul className='flex flex-1 flex-col max-w-50'>
           <BooleanValue label='very light plates' bool={gym.veryLightPlates} />

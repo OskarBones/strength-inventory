@@ -397,27 +397,6 @@ export default function FormElement (
 
             <div className='flex gap-1 items-center'>
               <label
-                htmlFor='trapBars'
-                className='facilities-label'
-              >
-                trap bars
-              </label>
-              <input
-                id='trapBars'
-                name='trapBars'
-                type='number'
-                value={gym.trapBars}
-                min={0}
-                step={1}
-                className='form-input facilities-number-input'
-                onChange={(event) => {
-                  setGym({ ...gym, trapBars: event.target.value });
-                }}
-              />
-            </div>
-
-            <div className='flex gap-1 items-center'>
-              <label
                 htmlFor='strengthMachines'
                 className='facilities-label'
               >
@@ -478,6 +457,27 @@ export default function FormElement (
                 className='form-input facilities-number-input'
                 onChange={(event) => {
                   setGym({ ...gym, fixedCableStations: event.target.value });
+                }}
+              />
+            </div>
+
+            <div className='flex gap-1 items-center'>
+              <label
+                htmlFor='trapBars'
+                className='facilities-label'
+              >
+                trap bars
+              </label>
+              <input
+                id='trapBars'
+                name='trapBars'
+                type='number'
+                value={gym.trapBars}
+                min={0}
+                step={1}
+                className='form-input facilities-number-input'
+                onChange={(event) => {
+                  setGym({ ...gym, trapBars: event.target.value });
                 }}
               />
             </div>
